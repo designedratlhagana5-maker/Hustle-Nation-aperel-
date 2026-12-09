@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<main class="form-page"><p class="eyebrow">ORDER #{{order.id}}</p><h1>ORDER<br>RECEIVED.</h1><p>{{order.status}}</p><p><b>Total:</b> {{money(order.total)}}</p><p><b>Requested Paxi store:</b> {{order.paxi_store or 'To be confirmed'}}</p><p><b>Items:</b> {{order.items}}</p></main>{% endblock %}
