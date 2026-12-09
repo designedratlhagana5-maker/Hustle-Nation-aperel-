@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: hustle-nation-apparel
+    runtime: python
+    region: frankfurt
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    disk:
+      name: hustle-nation-media
+      mountPath: /opt/render/project/src/static/uploads
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hustle-nation-db
+          property: connectionString
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CREATOR_USERNAME
+        value: creator
+      - key: CREATOR_PASSWORD
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_VERIFY_SERVICE_SID
+        sync: false
+      - key: WHATSAPP_HELP_NUMBER
+        value: "27698881104"
+      - key: WHATSAPP_SUPPORT_NUMBER
+        value: "27798462966"
+databases:
+  - name: hustle-nation-db
+    region: frankfurt
+    plan: basic-1gb
